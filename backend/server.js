@@ -201,7 +201,7 @@ async function generateChunkEmbedding(text) {
   if (cached) return Array.from(cached);
 
   const ai = getAIClient();
-  const embeddingModels = ["text-embedding-004", "embedding-001"];
+  const embeddingModels = ["gemini-embedding-001", "gemini-embedding-2"];
   let lastErr = null;
 
   for (const model of embeddingModels) {
