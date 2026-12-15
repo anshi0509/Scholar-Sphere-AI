@@ -225,8 +225,8 @@ async function generateChunkEmbedding(text) {
   throw lastErr || new Error("Failed to retrieve embeddings from Gemini API.");
 }
 
-// Helper: safe content generator with fallback models (fastest first: gemini-2.0-flash)
-async function generateContentWithFallback(params, initialModel = "gemini-2.0-flash") {
+// Helper: safe content generator with fallback models (fastest first: gemini-3.5-flash-lite)
+async function generateContentWithFallback(params, initialModel = "gemini-3.5-flash-lite") {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GEMINI_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY environment variable is missing in Vercel deployment settings.");
@@ -235,10 +235,8 @@ async function generateContentWithFallback(params, initialModel = "gemini-2.0-fl
   const ai = getAIClient();
   const models = [
     initialModel,
-    "gemini-2.0-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-    "gemini-1.5-flash-8b"
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite"
   ];
   const uniqueModels = [...new Set(models.filter(Boolean))];
 
@@ -263,7 +261,7 @@ async function generateContentWithFallback(params, initialModel = "gemini-2.0-fl
 }
 
 // Helper: safe streaming content generator with fallback models
-async function generateContentStreamWithFallback(params, initialModel = "gemini-2.0-flash") {
+async function generateContentStreamWithFallback(params, initialModel = "gemini-3.5-flash-lite") {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GEMINI_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY environment variable is missing in Vercel deployment settings.");
@@ -272,10 +270,8 @@ async function generateContentStreamWithFallback(params, initialModel = "gemini-
   const ai = getAIClient();
   const models = [
     initialModel,
-    "gemini-2.0-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
-    "gemini-1.5-flash-8b"
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash-lite"
   ];
   const uniqueModels = [...new Set(models.filter(Boolean))];
 
@@ -679,7 +675,7 @@ ${contextText}
             temperature: 0.1,
             maxOutputTokens: 1024,
           },
-        }, "gemini-2.0-flash");
+        }, "gemini-3.5-flash-lite");
 
         // isClosed listener already initialized above
 
@@ -703,7 +699,7 @@ ${contextText}
       }
     }
 
-    // Non-streaming fallback path (high-speed gemini-2.0-flash)
+    // Non-streaming fallback path (high-speed gemini-3.5-flash-lite)
     const response = await generateContentWithFallback({
       contents: [
         ...sanitizedHistory,
@@ -714,7 +710,7 @@ ${contextText}
         temperature: 0.1,
         maxOutputTokens: 1024,
       },
-    }, "gemini-2.0-flash");
+    }, "gemini-3.5-flash-lite");
 
     const replyText = response.text || response.candidates?.[0]?.content?.parts?.[0]?.text || "No response received from model.";
     res.json({
