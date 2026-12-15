@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --app-bg: #07080B;
+  --card-bg: #0B0D13;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --primary: #00FF66;
+  --primary-glow: rgba(0, 255, 102, 0.2);
+  --accent-amber: #FFB800;
+  --accent-cyan: #00E5FF;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--app-bg);
+  color: #F3F4F6;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 255, 102, 0.5);
+}
+
+/* Base tactical CAD blueprint grid */
+.bg-tactical-grid,
+.bg-dot-grid {
+  background-color: #07080B;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle hardware noise texture overlay */
+.bg-noise {
+  position: relative;
+}
+.bg-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: overlay;
+}
+
+/* Bespoke Hardware Terminal Chassis Panels */
+.glass-card,
+.glass-tile,
+.terminal-panel {
+  background: #0B0D13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  position: relative;
+}
+
+/* Translucent Tactical Tile with Interactive Hover & Lift */
+.glass-tile-interactive {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-tile-interactive:hover {
+  background: #0E1018;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Color Accent Terminal Variants */
+.glass-tile-green {
+  background: #090E0D;
+  border-color: rgba(0, 255, 102, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(0, 255, 102, 0.1);
+}
+.glass-tile-green:hover {
+  border-color: rgba(0, 255, 102, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.glass-tile-cyan {
+  background: #080D11;
+  border-color: rgba(0, 229, 255, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(0, 229, 255, 0.1);
+}
+.glass-tile-cyan:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.glass-tile-amber {
+  background: #0F0D09;
+  border-color: rgba(255, 184, 0, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 184, 0, 0.1);
+}
+.glass-tile-amber:hover {
+  border-color: rgba(255, 184, 0, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Glass Pill Badge Utility */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Top Specular Line Bevel */
+.specular-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Status LEDs */
+.status-led-green {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #00FF66;
+  /* quiet dot */
+}
+.status-led-amber {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FFB800;
+  /* quiet dot */
+}
+.status-led-cyan {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #00E5FF;
+  /* quiet dot */
+}
+
+/* Technical Monospace Badge */
+.terminal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+}
+.terminal-badge-green {
+  border-color: rgba(0, 255, 102, 0.25);
+  color: #00FF66;
+  background: rgba(0, 255, 102, 0.05);
+}
+.terminal-badge-cyan {
+  border-color: rgba(0, 229, 255, 0.25);
+  color: #00E5FF;
+  background: rgba(0, 229, 255, 0.05);
+}
+.terminal-badge-amber {
+  border-color: rgba(255, 184, 0, 0.25);
+  color: #FFB800;
+  background: rgba(255, 184, 0, 0.05);
+}
+
+/* Tactile Keyboard Affordance Badges */
+kbd,
+.kbd-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  line-height: 1;
+}
+.kbd-badge-green {
+  border-color: rgba(0, 255, 102, 0.3);
+  border-bottom-color: rgba(0, 255, 102, 0.6);
+  color: #00FF66;
+  background: rgba(0, 255, 102, 0.08);
+}
+
+/* Extinguish blurry floating background blobs permanently */
+.ambient-glow {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes borderGlow {
+  0%, 100% {
+    border-color: rgba(0, 255, 102, 0.3);
+  }
+  50% {
+    border-color: rgba(0, 255, 102, 0.8);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  animation: borderGlow 2s ease-in-out infinite;
+}
+
+/* Ensure mouse cursor changes to hand pointer on interactive elements */
+button:not(:disabled):not([disabled]),
+a:not(:disabled):not([disabled]),
+[role="button"]:not([aria-disabled="true"]):not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+select:not(:disabled),
+summary,
+label[for],
+.cursor-pointer:not(:disabled):not([disabled]) {
+  cursor: pointer !important;
+}
+
+button:disabled,
+a:disabled,
+[disabled],
+.cursor-not-allowed,
+[aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
+
+/* Study text and content selectability utility */
+.select-text-content {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
